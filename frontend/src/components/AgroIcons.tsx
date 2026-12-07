@@ -35,6 +35,7 @@ import {
   Store,
   Tag,
   TriangleExclamationPoint,
+  Upload,
   User,
   UserPlus,
   X,
@@ -420,4 +421,11 @@ export function AgroGlobeIcon({ size = 16, color = "#FFFFFF" }: IconProps) {
  */
 export function AgroMailIcon({ size = 16, color = "#FFFFFF" }: IconProps) {
   return <Mail size={size} color={color} strokeWidth={2} />;
+}
+
+/**
+ * Upload icon for selecting device image files.
+ */
+export function AgroUploadIcon({ size = 16, color = "#11520B" }: IconProps) {
+  return <Upload size={size} color={color} strokeWidth={2} />;
 }
