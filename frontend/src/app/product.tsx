@@ -172,10 +172,15 @@ export default function ProductDetailScreen() {
         size="sm"
         leftIcon={<AgroAlertTriangleIcon size={15} color="#5C1A1A" />}
         onPress={() =>
-          Alert.alert(
-            "Report Listing",
-            `Report "${title}" for marketplace review?`
-          )
+          router.push({
+            pathname: "/report",
+            params: {
+              title,
+              price,
+              location,
+              seller: "Sunil Perera",
+            },
+          })
         }
         className="mt-3.5"
       />

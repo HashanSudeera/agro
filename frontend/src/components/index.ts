@@ -7,6 +7,7 @@ export {
 export { AgroChatBubble } from "./AgroChatBubble";
 export { AgroChatComposer } from "./AgroChatComposer";
 export { AgroFilterBar, type FilterChipItem } from "./AgroFilterBar";
+export { AgroGigCard } from "./AgroGigCard";
 export { AgroHeader } from "./AgroHeader";
 export {
   AgroAlertTriangleIcon,
@@ -20,6 +21,7 @@ export {
   AgroChevronRightIcon,
   AgroCloseIcon,
   AgroFileIcon,
+  AgroGlobeIcon,
   AgroHeartIcon,
   AgroHelpCircleIcon,
   AgroHomeIcon,
@@ -27,14 +29,17 @@ export {
   AgroImagePlusIcon,
   AgroLeafIcon,
   AgroLoginIcon,
+  AgroMailIcon,
   AgroMicIcon,
   AgroPackageIcon,
+  AgroPencilIcon,
   AgroPhoneIcon,
   AgroPinIcon,
   AgroPlusIcon,
   AgroSearchIcon,
   AgroSendIcon,
   AgroSettingsIcon,
+  AgroShieldCheckIcon,
   AgroSmileIcon,
   AgroStarIcon,
   AgroStoreIcon,

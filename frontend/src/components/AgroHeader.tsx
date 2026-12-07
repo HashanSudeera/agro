@@ -6,6 +6,7 @@ import {
   AgroArrowLeftIcon,
   AgroBackChevronIcon,
   AgroImagePlaceholderIcon,
+  AgroPencilIcon,
 } from "./AgroIcons";
 
 interface AgroHeaderProps {
@@ -13,13 +14,14 @@ interface AgroHeaderProps {
   title?: string;
   showBack?: boolean;
   showProfileAction?: boolean;
+  rightVariant?: "profile" | "edit";
   onBack?: () => void;
   onProfilePress?: () => void;
 }
 
 /**
  * Top navigation header supporting the olive-cream Agro wordmark bar
- * (with optional back arrow and circular profile/media shortcut)
+ * (with optional back arrow and circular profile or edit action button)
  * and the minimal "< Back" bar used on registration screens.
  */
 export function AgroHeader({
@@ -27,6 +29,7 @@ export function AgroHeader({
   title = "Agro",
   showBack = false,
   showProfileAction = false,
+  rightVariant = "profile",
   onBack,
   onProfilePress,
 }: AgroHeaderProps) {
@@ -59,6 +62,8 @@ export function AgroHeader({
     );
   }
 
+  const isEditAction = rightVariant === "edit";
+
   return (
     <View className="agro-header-bar">
       <View className="w-10 items-start justify-center">
@@ -80,13 +85,27 @@ export function AgroHeader({
       <View className="w-10 items-end justify-center">
         {showProfileAction ? (
           <Pressable
-            onPress={onProfilePress ?? (() => router.push("/profile"))}
+            onPress={
+              onProfilePress ??
+              (() =>
+                router.push(isEditAction ? "/edit-profile" : "/profile"))
+            }
             hitSlop={8}
             accessibilityRole="button"
-            accessibilityLabel="Open profile menu"
-            className="w-9 h-9 rounded-full border border-agro-primary items-center justify-center bg-agro-surface-alt active:opacity-80"
+            accessibilityLabel={
+              isEditAction ? "Edit profile" : "Open profile menu"
+            }
+            className={`w-9 h-9 rounded-full items-center justify-center active:opacity-80 ${
+              isEditAction
+                ? "bg-agro-primary"
+                : "border border-agro-primary bg-agro-surface-alt"
+            }`}
           >
-            <AgroImagePlaceholderIcon size={15} color="#11520B" />
+            {isEditAction ? (
+              <AgroPencilIcon size={16} color="#FFFFFF" />
+            ) : (
+              <AgroImagePlaceholderIcon size={15} color="#11520B" />
+            )}
           </Pressable>
         ) : null}
       </View>

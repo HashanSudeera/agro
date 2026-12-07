@@ -12,21 +12,25 @@ import {
   CircleUser,
   FaceSlightlySmiling,
   FileText,
+  Globe,
   Heart,
   House,
   Image,
   ImagePlus,
   Leaf,
   LogIn,
+  Mail,
   MapPin,
   MessageSquare,
   Mic,
   Package,
+  Pencil,
   Phone,
   Plus,
   Search,
   Send,
   Settings,
+  ShieldCheck,
   Star,
   Store,
   Tag,
@@ -269,8 +273,19 @@ export function AgroHeartIcon({
 /**
  * Star icon for seller ratings and "Rate Seller" banner.
  */
-export function AgroStarIcon({ size = 14, color = "#D59F22" }: IconProps) {
-  return <Star size={size} color={color} fill={color} strokeWidth={1.5} />;
+export function AgroStarIcon({
+  size = 14,
+  color = "#D59F22",
+  filled = true,
+}: IconProps & { filled?: boolean }) {
+  return (
+    <Star
+      size={size}
+      color={color}
+      fill={filled ? color : "none"}
+      strokeWidth={1.6}
+    />
+  );
 }
 
 /**
@@ -374,4 +389,35 @@ export function AgroPhoneIcon({ size = 18, color = "#11520B" }: IconProps) {
  */
 export function AgroCloseIcon({ size = 16, color = "#11520B" }: IconProps) {
   return <X size={size} color={color} strokeWidth={2.2} />;
+}
+
+/**
+ * Shield-check icon for approved gig status banners.
+ */
+export function AgroShieldCheckIcon({
+  size = 18,
+  color = "#FFFFFF",
+}: IconProps) {
+  return <ShieldCheck size={size} color={color} strokeWidth={2} />;
+}
+
+/**
+ * Pencil edit icon for profile editing actions.
+ */
+export function AgroPencilIcon({ size = 16, color = "#FFFFFF" }: IconProps) {
+  return <Pencil size={size} color={color} strokeWidth={2} />;
+}
+
+/**
+ * Globe icon for seller website contact buttons.
+ */
+export function AgroGlobeIcon({ size = 16, color = "#FFFFFF" }: IconProps) {
+  return <Globe size={size} color={color} strokeWidth={2} />;
+}
+
+/**
+ * Mail icon for seller email contact buttons.
+ */
+export function AgroMailIcon({ size = 16, color = "#FFFFFF" }: IconProps) {
+  return <Mail size={size} color={color} strokeWidth={2} />;
 }

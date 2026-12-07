@@ -31,9 +31,7 @@ export default function ProfileScreen() {
           title="My Profile"
           tone="surface"
           icon={<AgroUserIcon size={22} color="#11520B" circled />}
-          onPress={() =>
-            Alert.alert("My Profile", "Signed in as Kasun Perera (Farmer).")
-          }
+          onPress={() => router.push("/seller-profile")}
         />
 
         <AgroMenuRow

@@ -1,7 +1,13 @@
 import React from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 
-type ButtonVariant = "primary" | "soft" | "secondary" | "outline" | "danger";
+type ButtonVariant =
+  | "primary"
+  | "soft"
+  | "secondary"
+  | "outline"
+  | "danger"
+  | "destructive";
 type ButtonSize = "md" | "sm";
 
 interface AgroButtonProps {
@@ -21,6 +27,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
   secondary: "agro-btn-secondary active:bg-agro-surface-alt",
   outline: "agro-btn-outline active:bg-agro-surface-alt",
   danger: "agro-btn-danger active:opacity-80",
+  destructive:
+    "w-full bg-red-700 rounded-2xl py-3.5 px-5 flex-row items-center justify-center active:bg-red-800",
 };
 
 const LABEL_CLASSES: Record<ButtonVariant, string> = {
@@ -29,6 +37,7 @@ const LABEL_CLASSES: Record<ButtonVariant, string> = {
   secondary: "text-agro-ink text-base font-medium",
   outline: "text-agro-ink text-base font-medium",
   danger: "text-agro-danger-text text-sm font-semibold",
+  destructive: "text-white text-base font-semibold tracking-wide",
 };
 
 const SIZE_CLASSES: Record<ButtonSize, string> = {
@@ -64,7 +73,11 @@ export function AgroButton({
       {loading ? (
         <ActivityIndicator
           color={
-            variant === "primary" || variant === "soft" ? "#FFFFFF" : "#11520B"
+            variant === "primary" ||
+            variant === "soft" ||
+            variant === "destructive"
+              ? "#FFFFFF"
+              : "#11520B"
           }
           size="small"
         />

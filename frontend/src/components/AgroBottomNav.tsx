@@ -31,12 +31,12 @@ interface AgroBottomNavProps {
 interface TabItemConfig {
   key: BottomNavTab;
   label: string;
-  route: "/alerts" | "/marketplace" | "/home" | "/chats" | "/profile";
+  route: "/alerts" | "/gigs" | "/home" | "/chats" | "/profile";
 }
 
 const FARMER_TABS: TabItemConfig[] = [
   { key: "alerts", label: "Alerts", route: "/alerts" },
-  { key: "gig", label: "Gig", route: "/marketplace" },
+  { key: "gig", label: "Gig", route: "/gigs" },
   { key: "home", label: "Home", route: "/home" },
   { key: "chat", label: "Chat", route: "/chats" },
   { key: "profile", label: "Profile", route: "/profile" },
