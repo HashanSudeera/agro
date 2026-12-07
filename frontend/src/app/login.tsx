@@ -12,13 +12,15 @@ import {
   ScreenWrapper,
   type UserRole,
 } from "@/components";
+import { useUserRole } from "@/context/RoleContext";
 
 /**
  * Login Screen (Image 3) with role selection, email/password fields,
  * Google sign-in button, and navigation to Farmer Home or Buyer marketplace.
  */
 export default function LoginScreen() {
-  const [role, setRole] = useState<UserRole>("farmer");
+  const { role: currentRole, setRole: setAppRole } = useUserRole();
+  const [role, setRole] = useState<UserRole>(currentRole);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -29,11 +31,12 @@ export default function LoginScreen() {
       return;
     }
     setErrorMessage(null);
+    setAppRole(role);
     if (role === "farmer") {
       router.replace("/farmer");
       return;
     }
-    router.push("/marketplace");
+    router.push("/home");
   };
 
   const handleGoogleSignIn = () => {
