@@ -1,4 +1,5 @@
 import { router } from "expo-router";
+import { ArrowLeft } from "lucide-react-native";
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 
@@ -8,16 +9,20 @@ interface AgroHeaderProps {
   variant?: "brand" | "back";
   title?: string;
   onBack?: () => void;
+  showLeftBackArrow?: boolean;
+  rightSlot?: React.ReactNode;
 }
 
 /**
  * Top navigation header supporting the olive-cream Agro wordmark bar
- * and the minimal "< Back" bar used on registration screens.
+ * (with optional left back arrow and right action slot) and the minimal "< Back" bar.
  */
 export function AgroHeader({
   variant = "brand",
   title = "Agro",
   onBack,
+  showLeftBackArrow = false,
+  rightSlot,
 }: AgroHeaderProps) {
   if (variant === "back") {
     const handleBack = () => {
@@ -50,7 +55,25 @@ export function AgroHeader({
 
   return (
     <View className="agro-header-bar">
-      <Text className="agro-brand-title">{title}</Text>
+      <View className="w-full max-w-md self-center flex-row items-center justify-between">
+        <View className="w-10 items-start justify-center">
+          {showLeftBackArrow ? (
+            <Pressable
+              onPress={onBack}
+              hitSlop={10}
+              accessibilityRole="button"
+              accessibilityLabel="Back to Farmer Home"
+              className="p-1 active:opacity-70"
+            >
+              <ArrowLeft size={20} color="#144D14" strokeWidth={2.2} />
+            </Pressable>
+          ) : null}
+        </View>
+
+        <Text className="agro-brand-title">{title}</Text>
+
+        <View className="w-10 items-end justify-center">{rightSlot}</View>
+      </View>
     </View>
   );
 }

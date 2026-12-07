@@ -4,11 +4,12 @@
 
 @layer base {
   :root {
-    --color-agro-cream: 250 246 221;
+    --color-agro-cream: 247 244 225;
     --color-agro-surface: 229 224 172;
     --color-agro-surface-alt: 237 232 186;
-    --color-agro-primary: 17 82 11;
-    --color-agro-primary-hover: 13 66 8;
+    --color-agro-sage: 214 226 196;
+    --color-agro-primary: 20 77 20;
+    --color-agro-primary-hover: 15 60 15;
     --color-agro-accent: 70 137 33;
     --color-agro-gold: 213 159 34;
     --color-agro-ink: 28 34 24;
@@ -59,11 +60,12 @@
 
 @layer base {
   :root {
-    --color-agro-cream: 250 246 221;
+    --color-agro-cream: 247 244 225;
     --color-agro-surface: 229 224 172;
     --color-agro-surface-alt: 237 232 186;
-    --color-agro-primary: 17 82 11;
-    --color-agro-primary-hover: 13 66 8;
+    --color-agro-sage: 214 226 196;
+    --color-agro-primary: 20 77 20;
+    --color-agro-primary-hover: 15 60 15;
     --color-agro-accent: 70 137 33;
     --color-agro-gold: 213 159 34;
     --color-agro-ink: 28 34 24;

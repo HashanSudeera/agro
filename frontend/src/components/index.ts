@@ -14,6 +14,8 @@ export {
 } from "./AgroIcons";
 export { AgroInput } from "./AgroInput";
 export { AgroLogo } from "./AgroLogo";
+export { AudioWaveform } from "./AudioWaveform";
+export { FarmerBottomNav, type FarmerTabKey } from "./FarmerBottomNav";
 export {
   FarmerGuideLayout,
   type FarmerGuideStepData,
@@ -28,4 +30,5 @@ export {
 export { LanguageOptionCard } from "./LanguageOptionCard";
 export { HeroBannerCard, ProductCard } from "./ProductCard";
 export { RoleToggle, type UserRole } from "./RoleToggle";
+export { ScarecrowMascot } from "./ScarecrowMascot";
 export { ScreenWrapper } from "./ScreenWrapper";

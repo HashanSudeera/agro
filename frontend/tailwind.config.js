@@ -10,6 +10,7 @@ module.exports = {
           cream: "rgb(var(--color-agro-cream) / <alpha-value>)",
           surface: "rgb(var(--color-agro-surface) / <alpha-value>)",
           "surface-alt": "rgb(var(--color-agro-surface-alt) / <alpha-value>)",
+          sage: "rgb(var(--color-agro-sage) / <alpha-value>)",
           primary: "rgb(var(--color-agro-primary) / <alpha-value>)",
           "primary-hover": "rgb(var(--color-agro-primary-hover) / <alpha-value>)",
           accent: "rgb(var(--color-agro-accent) / <alpha-value>)",

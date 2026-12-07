@@ -8,14 +8,17 @@ import {
   AgroInput,
   AgroLeafIcon,
   AgroUserPlusIcon,
+  RoleToggle,
   ScreenWrapper,
+  type UserRole,
 } from "@/components";
 
 /**
- * Login Screen (Image 3) with email/password fields, Google sign-in button,
- * and navigation to account registration.
+ * Login Screen (Image 3) with role selection, email/password fields,
+ * Google sign-in button, and navigation to Farmer Home or Buyer marketplace.
  */
 export default function LoginScreen() {
+  const [role, setRole] = useState<UserRole>("farmer");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -26,6 +29,10 @@ export default function LoginScreen() {
       return;
     }
     setErrorMessage(null);
+    if (role === "farmer") {
+      router.replace("/farmer");
+      return;
+    }
     router.push("/marketplace");
   };
 
@@ -38,7 +45,7 @@ export default function LoginScreen() {
       scrollable
       contentClassName="px-6 py-8 justify-center"
     >
-      <View className="items-center mb-8">
+      <View className="items-center mb-6">
         <View className="w-14 h-14 rounded-full bg-agro-primary items-center justify-center">
           <AgroLeafIcon size={26} />
         </View>
@@ -50,10 +57,16 @@ export default function LoginScreen() {
         </Text>
       </View>
 
+      <View className="mb-5">
+        <RoleToggle value={role} onChange={setRole} />
+      </View>
+
       <View className="w-full">
         <AgroInput
           label="Email"
-          placeholder="kasun.p@agro.lk"
+          placeholder={
+            role === "farmer" ? "kasun.p@agro.lk" : "priya.sharma@kitchen.lk"
+          }
           value={email}
           onChangeText={(text) => {
             setEmail(text);
