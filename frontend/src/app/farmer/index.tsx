@@ -426,12 +426,10 @@ export default function FarmerHomeScreen() {
 
             {/* Post AD Manually Button (Smoothly hidden in Active Voice State) */}
             <Pressable
-              onPress={() =>
-                Alert.alert(
-                  "Post AD Manually",
-                  "Manual harvest listing form selected."
-                )
-              }
+              onPress={() => {
+                stopSpeechSafely();
+                router.push("/farmer/post-ad");
+              }}
               accessibilityRole="button"
               accessibilityLabel="Post AD Manually"
               className="w-full mt-5 bg-agro-surface border border-agro-border rounded-2xl py-4 px-5 flex-row items-center justify-center gap-2.5 active:bg-agro-surface-alt"

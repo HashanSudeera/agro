@@ -1,4 +1,5 @@
 export { AgroButton } from "./AgroButton";
+export { AgroCalendarModal } from "./AgroCalendarModal";
 export { AgroHeader } from "./AgroHeader";
 export {
   AgroArrowRightIcon,
@@ -29,6 +30,10 @@ export {
 } from "./GuideStepIllustrations";
 export { LanguageOptionCard } from "./LanguageOptionCard";
 export { HeroBannerCard, ProductCard } from "./ProductCard";
+export {
+  ProductImageDropzone,
+  type PickedProductImage,
+} from "./ProductImageDropzone";
 export { RoleToggle, type UserRole } from "./RoleToggle";
 export { ScarecrowMascot } from "./ScarecrowMascot";
 export { ScreenWrapper } from "./ScreenWrapper";
