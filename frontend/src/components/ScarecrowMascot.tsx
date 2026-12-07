@@ -1,18 +1,15 @@
 import React, { useEffect } from "react";
-import { View } from "react-native";
+import { StyleSheet, View } from "react-native";
 import Animated, {
   cancelAnimation,
   Easing,
-  useAnimatedProps,
   useAnimatedStyle,
   useSharedValue,
   withRepeat,
   withSequence,
   withTiming,
 } from "react-native-reanimated";
-import Svg, { G, type GProps, Path } from "react-native-svg";
-
-const AnimatedG = Animated.createAnimatedComponent(G);
+import Svg, { Path } from "react-native-svg";
 
 interface ScarecrowMascotProps {
   isSpeaking: boolean;
@@ -21,8 +18,8 @@ interface ScarecrowMascotProps {
 
 /**
  * Animated Agro Scarecrow mascot built directly from assets/Scarecrow.svg paths.
- * Features a greeting "Hi" hand-wave on mount, gentle idle breathing, and
- * synchronized mouth/lip movement while AI speech is active.
+ * Uses standard Animated.View transforms over layered SVG viewBoxes so waving
+ * and lip-sync run natively on Android, iOS, and Web without SVG prop bridge issues.
  */
 export function ScarecrowMascot({
   isSpeaking,
@@ -32,6 +29,16 @@ export function ScarecrowMascot({
   const waveOffsetY = useSharedValue(0);
   const mouthScale = useSharedValue(0.18);
   const breatheY = useSharedValue(0);
+
+  const svgWidth = compact ? 124 : 220;
+  const svgHeight = compact ? 162 : 292;
+
+  // Shoulder pivot (71.3, 145.1) relative to SVG center (103, 140.5)
+  const shoulderDx = (71.3 - 103) * (svgWidth / 206);
+  const shoulderDy = (145.1 - 140.5) * (svgHeight / 281);
+
+  // Top-lip pivot (103, 103.1) relative to SVG center (103, 140.5)
+  const mouthDy = (103.1 - 140.5) * (svgHeight / 281);
 
   // Greeting "Hi" wave animation on mount followed by subtle idle breathing
   useEffect(() => {
@@ -99,20 +106,27 @@ export function ScarecrowMascot({
     };
   }, [isSpeaking, mouthScale]);
 
-  const wavingArmAnimatedProps = useAnimatedProps<Partial<GProps>>(() => ({
-    transform: `translate(71.3, 145.1) rotate(${waveAngle.value}) translate(-71.3, -145.1) translate(0, ${waveOffsetY.value})`,
+  const wavingArmStyle = useAnimatedStyle(() => ({
+    transform: [
+      { translateX: shoulderDx },
+      { translateY: shoulderDy + waveOffsetY.value },
+      { rotate: `${waveAngle.value}deg` },
+      { translateX: -shoulderDx },
+      { translateY: -shoulderDy },
+    ],
   }));
 
-  const mouthAnimatedProps = useAnimatedProps<Partial<GProps>>(() => ({
-    transform: `translate(103, 103.1) scale(1, ${mouthScale.value}) translate(-103, -103.1)`,
+  const mouthStyle = useAnimatedStyle(() => ({
+    transform: [
+      { translateY: mouthDy },
+      { scaleY: mouthScale.value },
+      { translateY: -mouthDy },
+    ],
   }));
 
   const breatheStyle = useAnimatedStyle(() => ({
     transform: [{ translateY: breatheY.value }],
   }));
-
-  const svgWidth = compact ? 124 : 220;
-  const svgHeight = compact ? 162 : 292;
 
   return (
     <View
@@ -129,17 +143,17 @@ export function ScarecrowMascot({
             : "w-64 h-72 rounded-full bg-agro-surface/85 items-center justify-center"
         }
       >
-        <Animated.View style={breatheStyle}>
-          <Svg width={svgWidth} height={svgHeight} viewBox="0 0 206 281" fill="none">
-            {/* Ground shadow */}
-            <Path
-              opacity={0.65}
-              d="M45.9539 256.007C45.9539 261.254 72.2254 265.515 104.585 265.515C136.944 265.515 163.215 261.254 163.215 256.007C163.215 250.759 136.944 246.499 104.585 246.499C72.2254 246.499 45.9539 250.759 45.9539 256.007Z"
-              fill="#D4CCA0"
-            />
-
-            {/* Animated raised left arm + straw cuff + waving white hand */}
-            <AnimatedG animatedProps={wavingArmAnimatedProps}>
+        <Animated.View
+          style={[{ width: svgWidth, height: svgHeight }, breatheStyle]}
+        >
+          {/* Layer 1: Animated raised left arm + straw cuff + waving white hand */}
+          <Animated.View style={[StyleSheet.absoluteFill, wavingArmStyle]}>
+            <Svg
+              width={svgWidth}
+              height={svgHeight}
+              viewBox="0 0 206 281"
+              fill="none"
+            >
               <Path
                 d="M71.3076 145.084L36.446 114.976L71.3076 145.084Z"
                 fill="black"
@@ -161,7 +175,23 @@ export function ScarecrowMascot({
                 strokeLinejoin="round"
                 stroke="#2D2926"
               />
-            </AnimatedG>
+            </Svg>
+          </Animated.View>
+
+          {/* Layer 2: Static Scarecrow body, head, glasses & straw hat */}
+          <Svg
+            width={svgWidth}
+            height={svgHeight}
+            viewBox="0 0 206 281"
+            fill="none"
+            style={StyleSheet.absoluteFill}
+          >
+            {/* Ground shadow */}
+            <Path
+              opacity={0.65}
+              d="M45.9539 256.007C45.9539 261.254 72.2254 265.515 104.585 265.515C136.944 265.515 163.215 261.254 163.215 256.007C163.215 250.759 136.944 246.499 104.585 246.499C72.2254 246.499 45.9539 250.759 45.9539 256.007Z"
+              fill="#D4CCA0"
+            />
 
             {/* Right arm on hip */}
             <Path
@@ -399,26 +429,6 @@ export function ScarecrowMascot({
               stroke="#2D2926"
             />
 
-            {/* Animated mouth / lips for talking lip-sync */}
-            <AnimatedG animatedProps={mouthAnimatedProps}>
-              <Path
-                d="M87.1538 103.092C95.0769 99.9223 110.923 99.9223 118.846 103.092C116.469 115.768 109.338 120.522 103 120.522C96.6615 120.522 89.5307 115.768 87.1538 103.092Z"
-                fill="#782222"
-                strokeWidth={1.58462}
-                stroke="#2D2926"
-              />
-              <Path
-                d="M95.8691 114.976C95.8691 117.163 99.0643 118.938 103 118.938C106.935 118.938 110.131 117.163 110.131 114.976C110.131 112.79 106.935 111.015 103 111.015C99.0643 111.015 95.8691 112.79 95.8691 114.976Z"
-                fill="#E36D6D"
-              />
-              <Path
-                d="M87.1538 103.092C95.0769 106.261 110.923 106.261 118.846 103.092"
-                strokeWidth={1.58462}
-                strokeLinecap="round"
-                stroke="#2D2926"
-              />
-            </AnimatedG>
-
             {/* Straw hat, sprout & little bird */}
             <Path
               d="M49.123 70.6069C69.723 56.3454 136.277 56.3454 156.877 70.6069C161.631 75.3608 153.708 80.1146 141.031 75.3608C123.6 69.0223 82.3999 69.0223 64.9691 75.3608C52.2922 80.1146 44.3691 75.3608 49.123 70.6069Z"
@@ -487,6 +497,33 @@ export function ScarecrowMascot({
               stroke="#2D2926"
             />
           </Svg>
+
+          {/* Layer 3: Animated mouth / lips for talking lip-sync */}
+          <Animated.View style={[StyleSheet.absoluteFill, mouthStyle]}>
+            <Svg
+              width={svgWidth}
+              height={svgHeight}
+              viewBox="0 0 206 281"
+              fill="none"
+            >
+              <Path
+                d="M87.1538 103.092C95.0769 99.9223 110.923 99.9223 118.846 103.092C116.469 115.768 109.338 120.522 103 120.522C96.6615 120.522 89.5307 115.768 87.1538 103.092Z"
+                fill="#782222"
+                strokeWidth={1.58462}
+                stroke="#2D2926"
+              />
+              <Path
+                d="M95.8691 114.976C95.8691 117.163 99.0643 118.938 103 118.938C106.935 118.938 110.131 117.163 110.131 114.976C110.131 112.79 106.935 111.015 103 111.015C99.0643 111.015 95.8691 112.79 95.8691 114.976Z"
+                fill="#E36D6D"
+              />
+              <Path
+                d="M87.1538 103.092C95.0769 106.261 110.923 106.261 118.846 103.092"
+                strokeWidth={1.58462}
+                strokeLinecap="round"
+                stroke="#2D2926"
+              />
+            </Svg>
+          </Animated.View>
         </Animated.View>
       </View>
     </View>
