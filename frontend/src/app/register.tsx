@@ -87,10 +87,18 @@ export default function RegisterScreen() {
       return;
     }
     setFormError(null);
+<<<<<<< HEAD
+    if (role === "farmer") {
+      router.replace("/farmer/guide");
+      return;
+    }
+    router.push("/marketplace");
+=======
     setAppRole(role);
     setProfileMedia(profileImage);
     setBackgroundMedia(backgroundImage);
     router.push("/home");
+>>>>>>> origin/main
   };
 
   return (
