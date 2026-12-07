@@ -1,12 +1,14 @@
 import React from "react";
 import { ActivityIndicator, Pressable, Text, View } from "react-native";
 
-type ButtonVariant = "primary" | "secondary" | "outline";
+type ButtonVariant = "primary" | "soft" | "secondary" | "outline" | "danger";
+type ButtonSize = "md" | "sm";
 
 interface AgroButtonProps {
   label: string;
   onPress?: () => void;
   variant?: ButtonVariant;
+  size?: ButtonSize;
   leftIcon?: React.ReactNode;
   disabled?: boolean;
   loading?: boolean;
@@ -14,24 +16,34 @@ interface AgroButtonProps {
 }
 
 const VARIANT_CLASSES: Record<ButtonVariant, string> = {
-  primary: "agro-btn-primary",
-  secondary: "agro-btn-secondary",
-  outline: "agro-btn-outline",
+  primary: "agro-btn-primary active:bg-agro-primary-hover",
+  soft: "w-full bg-agro-primary-soft rounded-2xl py-3.5 px-5 flex-row items-center justify-center active:bg-agro-primary",
+  secondary: "agro-btn-secondary active:bg-agro-surface-alt",
+  outline: "agro-btn-outline active:bg-agro-surface-alt",
+  danger: "agro-btn-danger active:opacity-80",
 };
 
 const LABEL_CLASSES: Record<ButtonVariant, string> = {
   primary: "text-white text-base font-semibold tracking-wide",
+  soft: "text-white text-base font-semibold tracking-wide",
   secondary: "text-agro-ink text-base font-medium",
   outline: "text-agro-ink text-base font-medium",
+  danger: "text-agro-danger-text text-sm font-semibold",
+};
+
+const SIZE_CLASSES: Record<ButtonSize, string> = {
+  md: "",
+  sm: "py-3 px-3 rounded-2xl",
 };
 
 /**
- * Reusable Agro action button with consistent theme variants and pressed states.
+ * Reusable Agro action button with consistent theme variants, sizes, and pressed states.
  */
 export function AgroButton({
   label,
   onPress,
   variant = "primary",
+  size = "md",
   leftIcon,
   disabled = false,
   loading = false,
@@ -45,17 +57,19 @@ export function AgroButton({
       disabled={isDisabled}
       accessibilityRole="button"
       accessibilityLabel={label}
-      className={`${VARIANT_CLASSES[variant]} ${
+      className={`${VARIANT_CLASSES[variant]} ${SIZE_CLASSES[size]} ${
         isDisabled ? "opacity-60" : ""
       } ${className}`}
     >
       {loading ? (
         <ActivityIndicator
-          color={variant === "primary" ? "#FFFFFF" : "#11520B"}
+          color={
+            variant === "primary" || variant === "soft" ? "#FFFFFF" : "#11520B"
+          }
           size="small"
         />
       ) : (
-        <View className="flex-row items-center justify-center gap-2.5">
+        <View className="flex-row items-center justify-center gap-2">
           {leftIcon ? <View>{leftIcon}</View> : null}
           <Text className={LABEL_CLASSES[variant]}>{label}</Text>
         </View>
