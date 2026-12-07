@@ -211,3 +211,129 @@ export function AgroBackChevronIcon({ size = 10 }: IconProps) {
     />
   );
 }
+
+/**
+ * Microphone icon used inside the voice assistant speech bubble in Guide Step 1.
+ */
+export function AgroMicIcon({
+  size = 16,
+  color = "#FFFFFF",
+}: IconProps & { color?: string }) {
+  return (
+    <View
+      style={{ width: size, height: size }}
+      className="items-center justify-center"
+    >
+      <View
+        style={{
+          width: Math.round(size * 0.38),
+          height: Math.round(size * 0.54),
+          backgroundColor: color,
+        }}
+        className="rounded-full"
+      />
+      <View
+        style={{
+          width: Math.round(size * 0.64),
+          height: Math.round(size * 0.34),
+          marginTop: -Math.round(size * 0.2),
+          borderColor: color,
+        }}
+        className="border-b-[1.75px] border-l-[1.75px] border-r-[1.75px] rounded-b-full"
+      />
+      <View
+        style={{
+          width: 1.75,
+          height: Math.round(size * 0.18),
+          backgroundColor: color,
+        }}
+      />
+      <View
+        style={{
+          width: Math.round(size * 0.42),
+          height: 1.75,
+          backgroundColor: color,
+        }}
+        className="rounded-full"
+      />
+    </View>
+  );
+}
+
+/**
+ * Document-lines + edit pencil icon used inside Guide Step 2 preview card.
+ */
+export function AgroListEditIcon({ size = 22 }: IconProps) {
+  return (
+    <View
+      style={{ width: size, height: size }}
+      className="flex-row items-center justify-center"
+    >
+      <View className="gap-1 mr-0.5">
+        <View className="w-3 h-[2px] bg-agro-primary rounded-full" />
+        <View className="w-3 h-[2px] bg-agro-primary rounded-full" />
+        <View className="w-2 h-[2px] bg-agro-primary rounded-full" />
+      </View>
+      <View
+        style={{ transform: [{ rotate: "35deg" }] }}
+        className="w-1.5 h-3.5 bg-agro-primary rounded-t-sm mt-1"
+      />
+    </View>
+  );
+}
+
+/**
+ * Notification bell icon used inside Guide Step 3 live alert banner.
+ */
+export function AgroBellIcon({ size = 16 }: IconProps) {
+  return (
+    <View
+      style={{ width: size, height: size }}
+      className="items-center justify-center"
+    >
+      <View className="w-1 h-1 rounded-full bg-agro-primary -mb-0.5" />
+      <View
+        style={{
+          width: Math.round(size * 0.62),
+          height: Math.round(size * 0.54),
+        }}
+        className="border-[1.75px] border-agro-primary rounded-t-full border-b-0"
+      />
+      <View
+        style={{ width: Math.round(size * 0.78), height: 1.75 }}
+        className="bg-agro-primary rounded-full"
+      />
+      <View className="w-1.5 h-1 rounded-b-full bg-agro-primary mt-0.5" />
+    </View>
+  );
+}
+
+/**
+ * Right-pointing arrow icon for "Next ->" and "Start Selling ->" buttons.
+ */
+export function AgroArrowRightIcon({
+  size = 16,
+  color = "#11520B",
+}: IconProps & { color?: string }) {
+  return (
+    <View
+      style={{ width: size, height: size }}
+      className="flex-row items-center justify-center"
+    >
+      <View
+        style={{ width: Math.round(size * 0.72), height: 2, backgroundColor: color }}
+        className="rounded-full"
+      />
+      <View
+        style={{
+          width: Math.round(size * 0.42),
+          height: Math.round(size * 0.42),
+          marginLeft: -Math.round(size * 0.36),
+          borderColor: color,
+          transform: [{ rotate: "45deg" }],
+        }}
+        className="border-t-2 border-r-2"
+      />
+    </View>
+  );
+}

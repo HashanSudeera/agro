@@ -70,6 +70,10 @@ export default function RegisterScreen() {
       return;
     }
     setFormError(null);
+    if (role === "farmer") {
+      router.replace("/farmer/guide");
+      return;
+    }
     router.push("/marketplace");
   };
 
