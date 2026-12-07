@@ -11,6 +11,7 @@ import {
   ScreenWrapper,
   type UserRole,
 } from "@/components";
+import { useUserRole } from "@/context/RoleContext";
 
 const ROLE_PLACEHOLDERS: Record<
   UserRole,
@@ -40,9 +41,12 @@ const ROLE_PLACEHOLDERS: Record<
  * forms via the segmented Farmer / Buyer role toggle.
  */
 export default function RegisterScreen() {
+  const { role: currentRole, setRole: setAppRole } = useUserRole();
   const { role: initialRole } = useLocalSearchParams<{ role?: string }>();
   const [role, setRole] = useState<UserRole>(
-    initialRole === "farmer" ? "farmer" : "buyer"
+    initialRole === "farmer" || initialRole === "buyer"
+      ? initialRole
+      : currentRole
   );
 
   const [userName, setUserName] = useState("");
@@ -70,7 +74,8 @@ export default function RegisterScreen() {
       return;
     }
     setFormError(null);
-    router.push("/marketplace");
+    setAppRole(role);
+    router.push("/home");
   };
 
   return (

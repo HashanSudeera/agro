@@ -26,7 +26,7 @@ export default function LoginScreen() {
       return;
     }
     setErrorMessage(null);
-    router.push("/marketplace");
+    router.push("/home");
   };
 
   const handleGoogleSignIn = () => {

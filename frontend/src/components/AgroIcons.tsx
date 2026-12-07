@@ -1,8 +1,50 @@
+import {
+  ArrowLeft,
+  BadgeCheck,
+  Bell,
+  Camera,
+  Check,
+  CheckCheck,
+  ChevronLeft,
+  ChevronRight,
+  CircleCheck,
+  CircleQuestionMark,
+  CircleUser,
+  FaceSlightlySmiling,
+  FileText,
+  Globe,
+  Heart,
+  House,
+  Image,
+  ImagePlus,
+  Leaf,
+  LogIn,
+  Mail,
+  MapPin,
+  MessageSquare,
+  Mic,
+  Package,
+  Pencil,
+  Phone,
+  Plus,
+  Search,
+  Send,
+  Settings,
+  ShieldCheck,
+  Star,
+  Store,
+  Tag,
+  TriangleExclamationPoint,
+  User,
+  UserPlus,
+  X,
+} from "lucide-react-native";
 import React from "react";
 import { View } from "react-native";
 
 interface IconProps {
   size?: number;
+  color?: string;
 }
 
 /**
@@ -11,33 +53,18 @@ interface IconProps {
 export function AgroCheckCircleIcon({
   variant = "filled",
   size = 24,
+  color = "#11520B",
 }: IconProps & { variant?: "filled" | "outline" }) {
-  const isFilled = variant === "filled";
-  const tickWidth = Math.round(size * 0.28);
-  const tickHeight = Math.round(size * 0.46);
+  if (variant === "outline") {
+    return <CircleCheck size={size} color={color} strokeWidth={1.85} />;
+  }
 
   return (
     <View
       style={{ width: size, height: size }}
-      className={
-        isFilled
-          ? "rounded-full bg-agro-primary items-center justify-center"
-          : "rounded-full border-[1.75px] border-agro-primary items-center justify-center"
-      }
+      className="rounded-full bg-agro-primary items-center justify-center"
     >
-      <View
-        style={{
-          width: tickWidth,
-          height: tickHeight,
-          marginTop: -Math.round(size * 0.08),
-          transform: [{ rotate: "42deg" }],
-        }}
-        className={
-          isFilled
-            ? "border-r-2 border-b-2 border-white"
-            : "border-r-[1.75px] border-b-[1.75px] border-agro-primary"
-        }
-      />
+      <Check size={Math.round(size * 0.58)} color="#FFFFFF" strokeWidth={2.75} />
     </View>
   );
 }
@@ -45,169 +72,352 @@ export function AgroCheckCircleIcon({
 /**
  * Leaf emblem icon rendered inside the circular badge on the Login screen.
  */
-export function AgroLeafIcon({ size = 26 }: IconProps) {
-  return (
-    <View
-      style={{ width: size, height: size }}
-      className="items-center justify-center"
-    >
-      <View
-        style={{
-          width: size * 0.78,
-          height: size * 0.78,
-          borderTopLeftRadius: size * 0.78,
-          borderBottomRightRadius: size * 0.78,
-          borderTopRightRadius: size * 0.14,
-          borderBottomLeftRadius: size * 0.14,
-          transform: [{ rotate: "-8deg" }],
-        }}
-        className="border-2 border-white items-center justify-center"
-      >
-        <View
-          style={{
-            width: size * 0.45,
-            height: 2,
-            transform: [{ rotate: "-42deg" }],
-          }}
-          className="bg-white rounded-full"
-        />
-      </View>
-    </View>
-  );
+export function AgroLeafIcon({ size = 26, color = "#FFFFFF" }: IconProps) {
+  return <Leaf size={size} color={color} strokeWidth={2} />;
 }
 
 /**
  * User-plus icon used on the "Create Account" secondary button.
  */
-export function AgroUserPlusIcon({ size = 20 }: IconProps) {
-  return (
-    <View
-      style={{ width: size + 4, height: size }}
-      className="flex-row items-center justify-center"
-    >
-      <View className="items-center">
-        <View className="w-2.5 h-2.5 rounded-full border-[1.75px] border-agro-primary" />
-        <View className="w-4 h-2 rounded-t-full border-t-[1.75px] border-l-[1.75px] border-r-[1.75px] border-agro-primary mt-0.5" />
-      </View>
-      <View className="ml-0.5 -mt-2 items-center justify-center w-2.5 h-2.5">
-        <View className="w-2 h-[1.75px] bg-agro-primary rounded-full" />
-        <View className="w-[1.75px] h-2 bg-agro-primary rounded-full -mt-[5px]" />
-      </View>
-    </View>
-  );
+export function AgroUserPlusIcon({ size = 20, color = "#11520B" }: IconProps) {
+  return <UserPlus size={size} color={color} strokeWidth={1.85} />;
 }
 
 /**
- * Image placeholder icon (framed mountain peaks and sun) for marketplace produce cards.
+ * Image placeholder icon for marketplace produce cards, detail gallery, and avatars.
  */
-export function AgroImagePlaceholderIcon({ size = 34 }: IconProps) {
-  const frameWidth = size;
-  const frameHeight = Math.round(size * 0.82);
-
-  return (
-    <View
-      style={{ width: frameWidth, height: frameHeight }}
-      className="rounded-md border-[2.5px] border-agro-primary/70 overflow-hidden items-center justify-end bg-transparent"
-    >
-      <View
-        style={{
-          width: Math.max(4, Math.round(size * 0.16)),
-          height: Math.max(4, Math.round(size * 0.16)),
-          top: Math.round(size * 0.12),
-          left: Math.round(size * 0.16),
-        }}
-        className="absolute rounded-full bg-agro-primary/70"
-      />
-      <View className="flex-row items-end justify-center w-full">
-        <View
-          style={{
-            width: Math.round(size * 0.34),
-            height: Math.round(size * 0.34),
-            marginBottom: -Math.round(size * 0.18),
-            marginRight: -Math.round(size * 0.08),
-            transform: [{ rotate: "45deg" }],
-          }}
-          className="bg-agro-primary/70"
-        />
-        <View
-          style={{
-            width: Math.round(size * 0.44),
-            height: Math.round(size * 0.44),
-            marginBottom: -Math.round(size * 0.22),
-            transform: [{ rotate: "45deg" }],
-          }}
-          className="bg-agro-primary/70"
-        />
-      </View>
-    </View>
-  );
+export function AgroImagePlaceholderIcon({
+  size = 34,
+  color = "rgba(17, 82, 11, 0.7)",
+}: IconProps) {
+  return <Image size={size} color={color} strokeWidth={1.85} />;
 }
 
 /**
- * Framed photo-plus icon used inside the dashed Profile Picture upload square.
+ * Photo-plus icon used inside the dashed Profile Picture upload square.
  */
-export function AgroImagePlusIcon({ size = 32 }: IconProps) {
-  return (
-    <View
-      style={{ width: size + 8, height: size + 6 }}
-      className="items-center justify-center"
-    >
-      <View
-        style={{ width: size, height: Math.round(size * 0.84) }}
-        className="rounded-md border-[2.5px] border-agro-primary overflow-hidden items-center justify-end"
-      >
-        <View
-          style={{
-            width: 5,
-            height: 5,
-            top: 4,
-            left: 5,
-          }}
-          className="absolute rounded-full bg-agro-primary"
-        />
-        <View className="flex-row items-end justify-center w-full">
-          <View
-            style={{
-              width: 11,
-              height: 11,
-              marginBottom: -6,
-              marginRight: -3,
-              transform: [{ rotate: "45deg" }],
-            }}
-            className="bg-agro-primary"
-          />
-          <View
-            style={{
-              width: 14,
-              height: 14,
-              marginBottom: -7,
-              transform: [{ rotate: "45deg" }],
-            }}
-            className="bg-agro-primary"
-          />
-        </View>
-      </View>
-
-      <View className="absolute -top-0.5 -right-0.5 w-4 h-4 rounded-full bg-white items-center justify-center">
-        <View className="w-2.5 h-[2.5px] bg-agro-primary rounded-full" />
-        <View className="w-[2.5px] h-2.5 bg-agro-primary rounded-full -mt-[6.25px]" />
-      </View>
-    </View>
-  );
+export function AgroImagePlusIcon({ size = 32, color = "#11520B" }: IconProps) {
+  return <ImagePlus size={size} color={color} strokeWidth={1.85} />;
 }
 
 /**
  * Clean left chevron used on the "< Back" navigation header.
  */
-export function AgroBackChevronIcon({ size = 10 }: IconProps) {
+export function AgroBackChevronIcon({
+  size = 10,
+  color = "#11520B",
+}: IconProps) {
+  return <ChevronLeft size={size + 6} color={color} strokeWidth={2.25} />;
+}
+
+/**
+ * Left arrow icon used in Product Detail and Chat Detail headers.
+ */
+export function AgroArrowLeftIcon({
+  size = 18,
+  color = "#11520B",
+}: IconProps) {
+  return <ArrowLeft size={size} color={color} strokeWidth={2} />;
+}
+
+/**
+ * Right chevron icon used in Profile menu cards.
+ */
+export function AgroChevronRightIcon({
+  size = 10,
+  color = "#4A4E3D",
+}: IconProps) {
+  return <ChevronRight size={size + 8} color={color} strokeWidth={2} />;
+}
+
+/**
+ * Magnifying glass search icon.
+ */
+export function AgroSearchIcon({ size = 18, color = "#11520B" }: IconProps) {
+  return <Search size={size} color={color} strokeWidth={2} />;
+}
+
+/**
+ * House icon for the Home tab.
+ */
+export function AgroHomeIcon({
+  size = 20,
+  color = "#1C2218",
+  filled = false,
+}: IconProps & { filled?: boolean }) {
   return (
-    <View
-      style={{
-        width: size,
-        height: size,
-        transform: [{ rotate: "45deg" }],
-      }}
-      className="border-l-2 border-b-2 border-agro-primary"
+    <House
+      size={size}
+      color={color}
+      fill={filled ? color : "none"}
+      strokeWidth={1.85}
     />
   );
+}
+
+/**
+ * Speech bubble icon for the Chat tab.
+ */
+export function AgroChatIcon({
+  size = 20,
+  color = "#1C2218",
+  filled = false,
+}: IconProps & { filled?: boolean }) {
+  return (
+    <MessageSquare
+      size={size}
+      color={color}
+      fill={filled ? color : "none"}
+      strokeWidth={1.85}
+    />
+  );
+}
+
+/**
+ * Notification bell icon for the Alerts tab.
+ */
+export function AgroBellIcon({
+  size = 20,
+  color = "#1C2218",
+  filled = false,
+}: IconProps & { filled?: boolean }) {
+  return (
+    <Bell
+      size={size}
+      color={color}
+      fill={filled ? color : "none"}
+      strokeWidth={1.85}
+    />
+  );
+}
+
+/**
+ * Storefront icon for the Gig tab.
+ */
+export function AgroStoreIcon({ size = 20, color = "#1C2218" }: IconProps) {
+  return <Store size={size} color={color} strokeWidth={1.85} />;
+}
+
+/**
+ * Person icon for Profile tab and My Profile menu card.
+ */
+export function AgroUserIcon({
+  size = 20,
+  color = "#1C2218",
+  filled = false,
+  circled = false,
+}: IconProps & { filled?: boolean; circled?: boolean }) {
+  if (circled) {
+    return <CircleUser size={size} color={color} strokeWidth={1.85} />;
+  }
+
+  return (
+    <User
+      size={size}
+      color={color}
+      fill={filled ? color : "none"}
+      strokeWidth={1.85}
+    />
+  );
+}
+
+/**
+ * Location map pin icon.
+ */
+export function AgroPinIcon({ size = 18, color = "#11520B" }: IconProps) {
+  return <MapPin size={size} color={color} strokeWidth={1.85} />;
+}
+
+/**
+ * Settings cog icon used on the Profile menu screen.
+ */
+export function AgroSettingsIcon({ size = 20, color = "#11520B" }: IconProps) {
+  return <Settings size={size} color={color} strokeWidth={1.85} />;
+}
+
+/**
+ * Question-mark circle icon used for Help & Voice Guide.
+ */
+export function AgroHelpCircleIcon({
+  size = 20,
+  color = "#11520B",
+}: IconProps) {
+  return <CircleQuestionMark size={size} color={color} strokeWidth={1.85} />;
+}
+
+/**
+ * Login / switch account icon.
+ */
+export function AgroLoginIcon({ size = 20, color = "#11520B" }: IconProps) {
+  return <LogIn size={size} color={color} strokeWidth={1.85} />;
+}
+
+/**
+ * Heart icon for product favorite button.
+ */
+export function AgroHeartIcon({
+  size = 18,
+  color = "#11520B",
+  filled = false,
+}: IconProps & { filled?: boolean }) {
+  return (
+    <Heart
+      size={size}
+      color={color}
+      fill={filled ? color : "none"}
+      strokeWidth={2}
+    />
+  );
+}
+
+/**
+ * Star icon for seller ratings and "Rate Seller" banner.
+ */
+export function AgroStarIcon({
+  size = 14,
+  color = "#D59F22",
+  filled = true,
+}: IconProps & { filled?: boolean }) {
+  return (
+    <Star
+      size={size}
+      color={color}
+      fill={filled ? color : "none"}
+      strokeWidth={1.6}
+    />
+  );
+}
+
+/**
+ * Verified green badge icon next to seller names.
+ */
+export function AgroVerifiedBadgeIcon({ size = 16 }: IconProps) {
+  return (
+    <BadgeCheck
+      size={size}
+      color="#FFFFFF"
+      fill="#11520B"
+      strokeWidth={2}
+    />
+  );
+}
+
+/**
+ * Warning triangle icon used inside the Report button.
+ */
+export function AgroAlertTriangleIcon({
+  size = 16,
+  color = "#5C1A1A",
+}: IconProps) {
+  return (
+    <TriangleExclamationPoint size={size} color={color} strokeWidth={2} />
+  );
+}
+
+/**
+ * Microphone icon for voice input in the chat composer.
+ */
+export function AgroMicIcon({ size = 18, color = "#11520B" }: IconProps) {
+  return <Mic size={size} color={color} strokeWidth={1.85} />;
+}
+
+/**
+ * Smiley emoji icon in the chat composer.
+ */
+export function AgroSmileIcon({ size = 18, color = "#767A6C" }: IconProps) {
+  return <FaceSlightlySmiling size={size} color={color} strokeWidth={1.75} />;
+}
+
+/**
+ * Send paper-plane icon for the circular green Send button.
+ */
+export function AgroSendIcon({ size = 16, color = "#FFFFFF" }: IconProps) {
+  return <Send size={size} color={color} strokeWidth={2} />;
+}
+
+/**
+ * Plus (+) icon for the chat attachment button.
+ */
+export function AgroPlusIcon({ size = 16, color = "#11520B" }: IconProps) {
+  return <Plus size={size} color={color} strokeWidth={2.2} />;
+}
+
+/**
+ * Double checkmark indicator for delivered/read outgoing messages.
+ */
+export function AgroCheckDoubleIcon({ color = "#468921" }: { color?: string }) {
+  return <CheckCheck size={14} color={color} strokeWidth={2.2} />;
+}
+
+/**
+ * File document icon for sharing files/invoices in chat.
+ */
+export function AgroFileIcon({ size = 18, color = "#11520B" }: IconProps) {
+  return <FileText size={size} color={color} strokeWidth={1.85} />;
+}
+
+/**
+ * Camera icon for capturing and sharing photos in chat.
+ */
+export function AgroCameraIcon({ size = 18, color = "#11520B" }: IconProps) {
+  return <Camera size={size} color={color} strokeWidth={1.85} />;
+}
+
+/**
+ * Package icon for sharing crop/harvest listings in chat.
+ */
+export function AgroPackageIcon({ size = 18, color = "#11520B" }: IconProps) {
+  return <Package size={size} color={color} strokeWidth={1.85} />;
+}
+
+/**
+ * Price tag icon for sending price offers in chat.
+ */
+export function AgroTagIcon({ size = 18, color = "#11520B" }: IconProps) {
+  return <Tag size={size} color={color} strokeWidth={1.85} />;
+}
+
+/**
+ * Phone icon for sharing contact details in chat.
+ */
+export function AgroPhoneIcon({ size = 18, color = "#11520B" }: IconProps) {
+  return <Phone size={size} color={color} strokeWidth={1.85} />;
+}
+
+/**
+ * Close (X) icon for dismissing popup menus.
+ */
+export function AgroCloseIcon({ size = 16, color = "#11520B" }: IconProps) {
+  return <X size={size} color={color} strokeWidth={2.2} />;
+}
+
+/**
+ * Shield-check icon for approved gig status banners.
+ */
+export function AgroShieldCheckIcon({
+  size = 18,
+  color = "#FFFFFF",
+}: IconProps) {
+  return <ShieldCheck size={size} color={color} strokeWidth={2} />;
+}
+
+/**
+ * Pencil edit icon for profile editing actions.
+ */
+export function AgroPencilIcon({ size = 16, color = "#FFFFFF" }: IconProps) {
+  return <Pencil size={size} color={color} strokeWidth={2} />;
+}
+
+/**
+ * Globe icon for seller website contact buttons.
+ */
+export function AgroGlobeIcon({ size = 16, color = "#FFFFFF" }: IconProps) {
+  return <Globe size={size} color={color} strokeWidth={2} />;
+}
+
+/**
+ * Mail icon for seller email contact buttons.
+ */
+export function AgroMailIcon({ size = 16, color = "#FFFFFF" }: IconProps) {
+  return <Mail size={size} color={color} strokeWidth={2} />;
 }

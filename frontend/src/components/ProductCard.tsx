@@ -52,7 +52,9 @@ export function ProductCard({ title, price, onPress }: ProductCardProps) {
           {title}
         </Text>
         <View className="bg-agro-primary rounded-full px-2.5 py-1">
-          <Text className="text-[11px] font-semibold text-white">{price}</Text>
+          <Text className="font-mono text-[10px] font-semibold text-white">
+            {price}
+          </Text>
         </View>
       </View>
     </Pressable>
