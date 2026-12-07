@@ -39,9 +39,9 @@ export function AgroHeader({
           hitSlop={10}
           accessibilityRole="button"
           accessibilityLabel="Go back"
-          className="flex-row items-center self-start gap-2 py-1.5 active:opacity-70"
+          className="flex-row items-center self-start gap-1 py-1.5 active:opacity-70"
         >
-          <AgroBackChevronIcon size={9} />
+          <AgroBackChevronIcon size={18} />
           <Text className="text-base font-medium text-agro-primary">Back</Text>
         </Pressable>
       </View>

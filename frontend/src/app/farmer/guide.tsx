@@ -56,7 +56,7 @@ export default function FarmerGuideScreen() {
   const activeStep = FARMER_GUIDE_STEPS[currentStep];
 
   const handleComplete = () => {
-    router.replace("/farmer/index");
+    router.replace("/farmer");
   };
 
   const handleNext = () => {
