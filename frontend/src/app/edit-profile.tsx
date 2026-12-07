@@ -7,17 +7,35 @@ import {
   AgroButton,
   AgroCameraIcon,
   AgroHeader,
-  AgroImagePlaceholderIcon,
+  AgroImagePickerModal,
   AgroInput,
+  AgroMediaPreview,
   AgroPinIcon,
   ScreenWrapper,
 } from "@/components";
+import { type ProfileMediaItem, useUserRole } from "@/context/RoleContext";
 
 /**
- * Edit Farmer Profile Screen for updating personal details, farm address,
- * verified location, bio, and business social contacts.
+ * Edit Farmer Profile Screen for updating profile background, profile picture,
+ * personal details, farm address, verified location, bio, and business contacts.
  */
 export default function EditFarmerProfileScreen() {
+  const {
+    profileMedia,
+    setProfileMedia,
+    backgroundMedia,
+    setBackgroundMedia,
+  } = useUserRole();
+
+  const [avatarDraft, setAvatarDraft] = useState<ProfileMediaItem | null>(
+    profileMedia
+  );
+  const [backgroundDraft, setBackgroundDraft] =
+    useState<ProfileMediaItem | null>(backgroundMedia);
+  const [pickerTarget, setPickerTarget] = useState<
+    "profile" | "background" | null
+  >(null);
+
   const [fullName, setFullName] = useState("Kasun Perera");
   const [email] = useState("kasun.p@agro.lk");
   const [primaryPhone, setPrimaryPhone] = useState("+94 77 123 4567");
@@ -43,24 +61,54 @@ export default function EditFarmerProfileScreen() {
     }
   };
 
+  const handleSave = () => {
+    setProfileMedia(avatarDraft);
+    setBackgroundMedia(backgroundDraft);
+    Alert.alert("Saved", "Farmer profile and photos updated.");
+    handleGoBack();
+  };
+
   return (
     <ScreenWrapper
       header={<AgroHeader showBack showProfileAction />}
       scrollable
-      contentClassName="px-4 pt-4 pb-6"
+      contentClassName="px-4 pt-3.5 pb-6"
       flushFooter
       footer={<AgroBottomNav role="farmer" activeTab="profile" />}
     >
-      {/* Profile Photo Header */}
+      {/* Editable Profile Background Banner + Overlapping Profile Picture */}
       <View className="items-center">
-        <View className="relative">
-          <View className="w-24 h-24 rounded-full bg-agro-surface border-2 border-agro-primary items-center justify-center">
-            <AgroImagePlaceholderIcon size={28} color="#11520B" />
+        <Pressable
+          onPress={() => setPickerTarget("background")}
+          accessibilityRole="button"
+          accessibilityLabel="Edit profile background"
+          className="w-full h-36 rounded-2xl bg-agro-surface border border-agro-border overflow-hidden items-center justify-center relative active:opacity-90"
+        >
+          <AgroMediaPreview media={backgroundDraft} iconSize={34} />
+
+          <View className="absolute top-3 right-3 flex-row items-center gap-1.5 rounded-full bg-white/95 border border-agro-primary px-3 py-1.5">
+            <AgroCameraIcon size={13} color="#11520B" />
+            <Text className="text-xs font-semibold text-agro-primary">
+              Change Background
+            </Text>
           </View>
+        </Pressable>
+
+        <View className="relative -mt-12">
           <Pressable
-            onPress={() =>
-              Alert.alert("Change Photo", "Choose a new farm profile photo.")
-            }
+            onPress={() => setPickerTarget("profile")}
+            accessibilityRole="button"
+            accessibilityLabel="Change profile picture"
+            className="w-24 h-24 rounded-full bg-agro-surface border-2 border-agro-primary overflow-hidden items-center justify-center active:opacity-90"
+          >
+            <AgroMediaPreview
+              media={avatarDraft}
+              iconSize={28}
+              iconColor="#11520B"
+            />
+          </Pressable>
+          <Pressable
+            onPress={() => setPickerTarget("profile")}
             accessibilityRole="button"
             accessibilityLabel="Upload profile photo"
             className="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-agro-primary border-2 border-agro-cream items-center justify-center active:opacity-80"
@@ -76,18 +124,29 @@ export default function EditFarmerProfileScreen() {
           Verified Enterprise • Joined May 2022
         </Text>
 
-        <Pressable
-          onPress={() =>
-            Alert.alert("Change Photo", "Choose a new farm profile photo.")
-          }
-          accessibilityRole="button"
-          accessibilityLabel="Change Photo"
-          className="mt-2.5 px-4 py-1 rounded-full bg-white border border-agro-primary active:bg-agro-surface-alt"
-        >
-          <Text className="text-xs font-semibold text-agro-primary">
-            Change Photo
-          </Text>
-        </Pressable>
+        <View className="flex-row items-center gap-2.5 mt-2.5">
+          <Pressable
+            onPress={() => setPickerTarget("profile")}
+            accessibilityRole="button"
+            accessibilityLabel="Change Photo"
+            className="px-4 py-1 rounded-full bg-white border border-agro-primary active:bg-agro-surface-alt"
+          >
+            <Text className="text-xs font-semibold text-agro-primary">
+              Change Photo
+            </Text>
+          </Pressable>
+
+          <Pressable
+            onPress={() => setPickerTarget("background")}
+            accessibilityRole="button"
+            accessibilityLabel="Edit Cover"
+            className="px-4 py-1 rounded-full bg-agro-surface border border-agro-border active:bg-agro-surface-alt"
+          >
+            <Text className="text-xs font-semibold text-agro-ink">
+              Edit Cover
+            </Text>
+          </Pressable>
+        </View>
       </View>
 
       {/* Personal Information & Business Contacts Card */}
@@ -227,13 +286,26 @@ export default function EditFarmerProfileScreen() {
             label="Save"
             variant="primary"
             size="sm"
-            onPress={() => {
-              Alert.alert("Saved", "Farmer profile changes saved.");
-              handleGoBack();
-            }}
+            onPress={handleSave}
           />
         </View>
       </View>
+
+      <AgroImagePickerModal
+        visible={pickerTarget !== null}
+        target={pickerTarget ?? "profile"}
+        currentMedia={
+          pickerTarget === "background" ? backgroundDraft : avatarDraft
+        }
+        onSelect={(media) => {
+          if (pickerTarget === "background") {
+            setBackgroundDraft(media);
+          } else {
+            setAvatarDraft(media);
+          }
+        }}
+        onClose={() => setPickerTarget(null)}
+      />
     </ScreenWrapper>
   );
 }

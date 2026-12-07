@@ -6,13 +6,14 @@ import {
   AgroBottomNav,
   AgroGlobeIcon,
   AgroHeader,
-  AgroImagePlaceholderIcon,
   AgroMailIcon,
+  AgroMediaPreview,
   AgroPhoneIcon,
   AgroStarIcon,
   AgroVerifiedBadgeIcon,
   ScreenWrapper,
 } from "@/components";
+import { useUserRole } from "@/context/RoleContext";
 
 interface BuyerReview {
   id: string;
@@ -46,6 +47,8 @@ const BUYER_REVIEWS: BuyerReview[] = [
  * verified identity, quick contact actions, stats card, bio, and buyer reviews.
  */
 export default function SellerProfileScreen() {
+  const { profileMedia, backgroundMedia } = useUserRole();
+
   return (
     <ScreenWrapper
       header={
@@ -62,14 +65,18 @@ export default function SellerProfileScreen() {
       footer={<AgroBottomNav role="farmer" activeTab="profile" />}
     >
       {/* Cover Banner */}
-      <View className="w-full h-28 bg-agro-surface items-center justify-center border-b border-agro-border">
-        <AgroImagePlaceholderIcon size={34} />
+      <View className="w-full h-28 bg-agro-surface items-center justify-center border-b border-agro-border overflow-hidden">
+        <AgroMediaPreview media={backgroundMedia} iconSize={34} />
       </View>
 
       {/* Overlapping Square Avatar & Identity */}
       <View className="items-center px-4">
-        <View className="w-20 h-20 rounded-2xl bg-white border border-agro-border -mt-10 items-center justify-center shadow-sm">
-          <AgroImagePlaceholderIcon size={24} color="#11520B" />
+        <View className="w-20 h-20 rounded-2xl bg-white border border-agro-border -mt-10 items-center justify-center shadow-sm overflow-hidden">
+          <AgroMediaPreview
+            media={profileMedia}
+            iconSize={24}
+            iconColor="#11520B"
+          />
         </View>
 
         <View className="flex-row items-center gap-1.5 mt-3">

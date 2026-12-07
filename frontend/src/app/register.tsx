@@ -1,17 +1,20 @@
 import { router, useLocalSearchParams } from "expo-router";
 import React, { useState } from "react";
-import { Alert, Pressable, Text, View } from "react-native";
+import { Pressable, Text, View } from "react-native";
 
 import {
   AgroButton,
+  AgroCameraIcon,
   AgroHeader,
+  AgroImagePickerModal,
   AgroImagePlusIcon,
   AgroInput,
+  AgroMediaPreview,
   RoleToggle,
   ScreenWrapper,
   type UserRole,
 } from "@/components";
-import { useUserRole } from "@/context/RoleContext";
+import { type ProfileMediaItem, useUserRole } from "@/context/RoleContext";
 
 const ROLE_PLACEHOLDERS: Record<
   UserRole,
@@ -37,17 +40,31 @@ const ROLE_PLACEHOLDERS: Record<
 };
 
 /**
- * Registration Screen supporting both Buyer (Image 5) and Farmer (Image 6)
- * forms via the segmented Farmer / Buyer role toggle.
+ * Registration Screen supporting Buyer and Farmer forms via the role toggle,
+ * with interactive Background Image and Profile Picture upload slots.
  */
 export default function RegisterScreen() {
-  const { role: currentRole, setRole: setAppRole } = useUserRole();
+  const {
+    role: currentRole,
+    setRole: setAppRole,
+    setProfileMedia,
+    setBackgroundMedia,
+  } = useUserRole();
   const { role: initialRole } = useLocalSearchParams<{ role?: string }>();
   const [role, setRole] = useState<UserRole>(
     initialRole === "farmer" || initialRole === "buyer"
       ? initialRole
       : currentRole
   );
+
+  const [profileImage, setProfileImage] = useState<ProfileMediaItem | null>(
+    null
+  );
+  const [backgroundImage, setBackgroundImage] =
+    useState<ProfileMediaItem | null>(null);
+  const [pickerTarget, setPickerTarget] = useState<
+    "profile" | "background" | null
+  >(null);
 
   const [userName, setUserName] = useState("");
   const [email, setEmail] = useState("");
@@ -60,10 +77,6 @@ export default function RegisterScreen() {
 
   const placeholders = ROLE_PLACEHOLDERS[role];
 
-  const handleProfilePicturePress = () => {
-    Alert.alert("Profile Picture", "Select a profile photo from your device.");
-  };
-
   const handleRegister = () => {
     if (!userName.trim() || !email.trim() || !password.trim()) {
       setFormError("Please fill in your required account details.");
@@ -75,6 +88,8 @@ export default function RegisterScreen() {
     }
     setFormError(null);
     setAppRole(role);
+    setProfileMedia(profileImage);
+    setBackgroundMedia(backgroundImage);
     router.push("/home");
   };
 
@@ -90,18 +105,49 @@ export default function RegisterScreen() {
 
       <RoleToggle value={role} onChange={setRole} />
 
+      {/* Background Cover & Profile Picture Upload Place */}
       <View className="items-center my-6">
         <Pressable
-          onPress={handleProfilePicturePress}
+          onPress={() => setPickerTarget("background")}
           accessibilityRole="button"
-          accessibilityLabel="Upload Profile Picture"
-          className="w-24 h-24 rounded-2xl border-2 border-dashed border-agro-primary bg-white items-center justify-center active:opacity-80"
+          accessibilityLabel="Upload Profile Background"
+          className="w-full h-32 rounded-2xl border-2 border-dashed border-agro-primary bg-agro-surface-alt overflow-hidden items-center justify-center relative active:opacity-85"
         >
-          <AgroImagePlusIcon size={30} />
+          <AgroMediaPreview
+            media={backgroundImage}
+            fallbackIcon={
+              <View className="items-center justify-center pb-4">
+                <AgroImagePlusIcon size={26} />
+                <Text className="text-xs font-medium text-agro-muted mt-1">
+                  Add Background Image
+                </Text>
+              </View>
+            }
+          />
+          <View className="absolute top-2.5 right-2.5 flex-row items-center gap-1 rounded-full bg-white/95 border border-agro-border px-2.5 py-1">
+            <AgroCameraIcon size={12} color="#11520B" />
+            <Text className="text-[11px] font-semibold text-agro-primary">
+              {backgroundImage ? "Edit Cover" : "Cover"}
+            </Text>
+          </View>
         </Pressable>
-        <Text className="text-xs font-medium text-agro-muted mt-2">
-          Profile Picture
-        </Text>
+
+        <View className="-mt-12 items-center">
+          <Pressable
+            onPress={() => setPickerTarget("profile")}
+            accessibilityRole="button"
+            accessibilityLabel="Upload Profile Picture"
+            className="w-24 h-24 rounded-2xl border-2 border-dashed border-agro-primary bg-white items-center justify-center overflow-hidden shadow-sm active:opacity-85"
+          >
+            <AgroMediaPreview
+              media={profileImage}
+              fallbackIcon={<AgroImagePlusIcon size={30} />}
+            />
+          </Pressable>
+          <Text className="text-xs font-medium text-agro-muted mt-2">
+            Profile Picture (Tap to {profileImage ? "change" : "upload"})
+          </Text>
+        </View>
       </View>
 
       <View className="w-full">
@@ -177,6 +223,22 @@ export default function RegisterScreen() {
           className="mt-4"
         />
       </View>
+
+      <AgroImagePickerModal
+        visible={pickerTarget !== null}
+        target={pickerTarget ?? "profile"}
+        currentMedia={
+          pickerTarget === "background" ? backgroundImage : profileImage
+        }
+        onSelect={(media) => {
+          if (pickerTarget === "background") {
+            setBackgroundImage(media);
+          } else {
+            setProfileImage(media);
+          }
+        }}
+        onClose={() => setPickerTarget(null)}
+      />
     </ScreenWrapper>
   );
 }
