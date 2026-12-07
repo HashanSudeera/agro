@@ -11,6 +11,7 @@ interface ScreenWrapperProps {
   children: React.ReactNode;
   header?: React.ReactNode;
   footer?: React.ReactNode;
+  flushFooter?: boolean;
   scrollable?: boolean;
   contentClassName?: string;
 }
@@ -23,6 +24,7 @@ export function ScreenWrapper({
   children,
   header,
   footer,
+  flushFooter = false,
   scrollable = false,
   contentClassName = "",
 }: ScreenWrapperProps) {
@@ -51,9 +53,13 @@ export function ScreenWrapper({
         {body}
       </KeyboardAvoidingView>
       {footer ? (
-        <View className="w-full border-t border-agro-border/60 bg-agro-cream px-5 pt-3 pb-4">
-          <View className="w-full max-w-md self-center">{footer}</View>
-        </View>
+        flushFooter ? (
+          <View className="w-full">{footer}</View>
+        ) : (
+          <View className="w-full border-t border-agro-border/60 bg-agro-cream px-5 pt-3 pb-4">
+            <View className="w-full max-w-md self-center">{footer}</View>
+          </View>
+        )
       ) : null}
     </SafeAreaView>
   );

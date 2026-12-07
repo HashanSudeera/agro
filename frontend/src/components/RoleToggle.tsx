@@ -1,7 +1,9 @@
 import React from "react";
 import { Pressable, Text, View } from "react-native";
 
-export type UserRole = "farmer" | "buyer";
+import type { UserRole } from "@/context/RoleContext";
+
+export type { UserRole };
 
 interface RoleToggleProps {
   value: UserRole;

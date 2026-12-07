@@ -2,10 +2,17 @@ import React from "react";
 import { Text, TextInput, TextInputProps, View } from "react-native";
 
 interface AgroInputProps extends TextInputProps {
+<<<<<<< HEAD
   label: string;
   leftIcon?: React.ReactNode;
+=======
+  label?: string;
+>>>>>>> origin/main
   error?: string;
+  leftIcon?: React.ReactNode;
   containerClassName?: string;
+  inputContainerClassName?: string;
+  inputClassName?: string;
 }
 
 /**
@@ -15,12 +22,17 @@ export function AgroInput({
   label,
   leftIcon,
   error,
+  leftIcon,
   containerClassName = "",
+  inputContainerClassName = "",
+  inputClassName = "",
   placeholderTextColor = "#767A6C",
+  multiline = false,
   ...inputProps
 }: AgroInputProps) {
   return (
     <View className={`w-full mb-3.5 ${containerClassName}`}>
+<<<<<<< HEAD
       <Text className="text-sm font-semibold text-agro-ink mb-1.5">{label}</Text>
       {leftIcon ? (
         <View
@@ -44,6 +56,27 @@ export function AgroInput({
           {...inputProps}
         />
       )}
+=======
+      {label ? (
+        <Text className="text-sm font-semibold text-agro-ink mb-1.5">
+          {label}
+        </Text>
+      ) : null}
+      <View
+        className={`w-full bg-white border rounded-xl px-4 flex-row ${
+          multiline ? "items-start py-3" : "items-center py-3"
+        } ${error ? "border-red-600" : "border-agro-input-border"} ${inputContainerClassName}`}
+      >
+        {leftIcon ? <View className="mr-2.5 mt-0.5">{leftIcon}</View> : null}
+        <TextInput
+          placeholderTextColor={placeholderTextColor}
+          multiline={multiline}
+          textAlignVertical={multiline ? "top" : "center"}
+          className={`flex-1 text-base text-agro-ink py-0 ${inputClassName}`}
+          {...inputProps}
+        />
+      </View>
+>>>>>>> origin/main
       {error ? (
         <Text className="text-xs text-red-700 mt-1">{error}</Text>
       ) : null}
